@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ARBAB FREE FIRE UNBAN TOOL</title>
+<style>
+  :root{
+    --fire:#ff6a00;
+    --fire2:#ff2d00;
+    --amber:#ffb300;
+    --bg:#08060a;
+    --panel:rgba(18,12,10,.86);
+    --line:rgba(255,106,0,.28);
+    --txt:#ffe9d6;
+    --dim:#a9907f;
+    --ok:#31ff9d;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 520px at 50% -10%, rgba(255,106,0,.18), transparent 60%),
+      radial-gradient(700px 420px at 90% 110%, rgba(255,45,0,.14), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    font-family:"Consolas","SF Mono",Menlo,"Courier New",monospace;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  #embers{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .scan{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);
+    mix-blend-mode:overlay;opacity:.55;
+  }
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+    box-shadow:inset 0 0 220px 60px rgba(0,0,0,.92);}
+  .wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:22px 16px 130px}
+
+  header{text-align:center;padding:8px 0 4px}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:10px;letter-spacing:2.6px;color:var(--amber);
+    border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px;margin-bottom:14px;
+    background:rgba(255,106,0,.07);
+    text-transform:uppercase
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);
+    box-shadow:0 0 10px var(--ok);animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  h1{
+    margin:0;font-size:clamp(23px,7vw,42px);line-height:1.06;
+    letter-spacing:1.5px;font-weight:800;
+    background:linear-gradient(180deg,#fff 0%,#ffb300 45%,#ff3b00 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 26px rgba(255,90,0,.35);
+    position:relative;
+  }
+  h1.glitch::before,h1.glitch::after{
+    content:attr(data-t);position:absolute;left:0;right:0;top:0;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    pointer-events:none;
+  }
+  h1.glitch::before{background:linear-gradient(180deg,#00ffe1,#00a2ff);animation:gl1 3.6s infinite steps(2)}
+  h1.glitch::after{background:linear-gradient(180deg,#ff00c8,#ff2d00);animation:gl2 2.9s infinite steps(2)}
+  @keyframes gl1{0%,92%,100%{clip-path:inset(100% 0 0 0);transform:translate(0)}93%{clip-path:inset(12% 0 62% 0);transform:translate(-3px,0)}96%{clip-path:inset(48% 0 30% 0);transform:translate(3px,0)}}
+  @keyframes gl2{0%,90%,100%{clip-path:inset(100% 0 0 0);transform:translate(0)}91%{clip-path:inset(66% 0 12% 0);transform:translate(4px,0)}95%{clip-path:inset(24% 0 54% 0);transform:translate(-4px,0)}}
+
+  .sub{margin:10px 0 0;font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase}
+  .sub b{color:var(--fire)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 16px}
+  .stat{
+    border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;
+    background:linear-gradient(180deg,rgba(255,106,0,.09),rgba(255,106,0,.02));
+  }
+  .stat .n{font-size:17px;font-weight:800;color:var(--amber);letter-spacing:.5px}
+  .stat .l{font-size:9px;letter-spacing:1.4px;color:var(--dim);margin-top:3px;text-transform:uppercase}
+
+  .panel{
+    border:1px solid var(--line);border-radius:16px;padding:16px;
+    background:var(--panel);
+    box-shadow:0 0 0 1px rgba(0,0,0,.6),0 22px 60px -22px rgba(255,80,0,.5),inset 0 1px 0 rgba(255,255,255,.05);
+    backdrop-filter:blur(6px);
+  }
+  .ptitle{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:10px;letter-spacing:2px;color:var(--fire);text-transform:uppercase;
+    padding-bottom:10px;border-bottom:1px dashed rgba(255,106,0,.2);margin-bottom:14px
+  }
+  .ptitle span:last-child{color:var(--dim);letter-spacing:1px;font-size:9px}
+
+  label{display:block;font-size:10px;letter-spacing:1.6px;color:var(--dim);margin:0 0 6px;text-transform:uppercase}
+  .field{margin-bottom:13px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  input,select{
+    width:100%;padding:13px 12px;border-radius:11px;
+    background:#0d0806;color:var(--txt);
+    border:1px solid rgba(255,106,0,.24);
+    font-family:inherit;font-size:14px;letter-spacing:1px;
+    outline:none;transition:.18s;
+    appearance:none;
+  }
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--fire) 50%),linear-gradient(135deg,var(--fire) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+  input:focus,select:focus{border-color:var(--fire);box-shadow:0 0 0 3px rgba(255,106,0,.12),0 0 22px -6px rgba(255,106,0,.55)}
+  input::placeholder{color:#6d5a4d;letter-spacing:.5px}
+
+  .modes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .mode{
+    position:relative;cursor:pointer;border:1px solid rgba(255,106,0,.22);border-radius:11px;
+    padding:10px 10px;background:#0d0806;transition:.18s;user-select:none
+  }
+  .mode .m1{font-size:12px;font-weight:700;letter-spacing:.6px}
+  .mode .m2{font-size:9px;color:var(--dim);letter-spacing:.8px;margin-top:3px}
+  .mode.on{border-color:var(--fire);background:linear-gradient(180deg,rgba(255,106,0,.2),rgba(255,106,0,.05));
+    box-shadow:0 0 20px -6px rgba(255,106,0,.8) inset,0 0 16px -8px rgba(255,106,0,.9)}
+  .mode.on .m1{color:#fff}
+
+  .go{
+    width:100%;margin-top:6px;padding:16px;border:0;border-radius:13px;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:800;letter-spacing:2.5px;color:#14001a;
+    background:linear-gradient(180deg,#ffc44d,#ff6a00 55%,#ff2d00);
+    box-shadow:0 12px 34px -12px rgba(255,90,0,.95),inset 0 1px 0 rgba(255,255,255,.6);
+    transition:.16s;text-transform:uppercase
+  }
+  .go:active{transform:scale(.985)}
+  .go:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.6)}
+
+  .progress{margin-top:16px;display:none}
+  .progress.show{display:block}
+  .bar{height:9px;border-radius:99px;background:#150d09;overflow:hidden;border:1px solid rgba(255,106,0,.22)}
+  .bar > i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#ff2d00,#ff6a00,#ffc44d,#ff6a00);
+    background-size:200% 100%;
+    box-shadow:0 0 16px rgba(255,106,0,.9);
+    transition:width .35s ease;animation:flow 1.2s linear infinite}
+  @keyframes flow{to{background-position:200% 0}}
+  .barrow{display:flex;justify-content:space-between;font-size:10px;letter-spacing:1.4px;color:var(--dim);margin-bottom:7px;text-transform:uppercase}
+  .barrow b{color:var(--amber)}
+
+  .term{
+    margin-top:14px;border:1px solid rgba(255,106,0,.18);border-radius:12px;
+    background:#070403;padding:11px 12px;height:168px;overflow-y:auto;
+    font-size:11.5px;line-height:1.7;letter-spacing:.3px;
+  }
+  .term::-webkit-scrollbar{width:5px}
+  .term::-webkit-scrollbar-thumb{background:rgba(255,106,0,.35);border-radius:9px}
+  .ln{white-space:pre-wrap;word-break:break-word}
+  .ln .t{color:#5c4a3f}
+  .c-ok{color:var(--ok)}
+  .c-warn{color:var(--amber)}
+  .c-err{color:#ff4d4d}
+  .c-info{color:#7fd9ff}
+  .c-fire{color:var(--fire)}
+
+  .result{
+    margin-top:14px;display:none;border-radius:14px;overflow:hidden;
+    border:1px solid rgba(49,255,157,.45);
+    background:linear-gradient(180deg,rgba(49,255,157,.1),rgba(49,255,157,.02));
+    box-shadow:0 0 40px -14px rgba(49,255,157,.7);
+    animation:pop .45s cubic-bezier(.2,1.4,.4,1)
+  }
+  .result.show{display:block}
+  @keyframes pop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+  .rhead{
+    display:flex;align-items:center;gap:10px;padding:12px 14px;
+    border-bottom:1px solid rgba(49,255,157,.22);
+    background:rgba(49,255,157,.07)
+  }
+  .okico{width:26px;height:26px;border-radius:50%;flex:0 0 26px;
+    background:rgba(49,255,157,.16);border:1px solid rgba(49,255,157,.6);
+    display:grid;place-items:center;color:var(--ok);font-size:14px;font-weight:800;
+    box-shadow:0 0 18px -4px rgba(49,255,157,.9)}
+  .rhead .rt{font-size:12.5px;font-weight:800;letter-spacing:1.6px;color:var(--ok)}
+  .rhead .rs{font-size:9px;letter-spacing:1.2px;color:#77c9a6;margin-top:2px}
+  .kv{padding:10px 14px 14px;display:grid;gap:1px}
+  .kvr{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed rgba(49,255,157,.16);font-size:12px}
+  .kvr:last-child{border-bottom:0}
+  .kvr .k{color:#8fb8a7;letter-spacing:.8px;font-size:10.5px;text-transform:uppercase;padding-top:2px}
+  .kvr .v{color:#eafff5;font-weight:700;text-align:right;letter-spacing:.6px;word-break:break-all}
+  .v.good{color:var(--ok)}
+  .rfoot{display:flex;gap:8px;padding:0 14px 14px}
+  .mini{
+    flex:1;padding:11px;border-radius:10px;border:1px solid rgba(255,106,0,.35);
+    background:rgba(255,106,0,.09);color:var(--amber);font-family:inherit;
+    font-size:11px;font-weight:700;letter-spacing:1.4px;cursor:pointer;text-transform:uppercase
+  }
+  .mini:active{transform:scale(.98)}
+
+  .chan-inline{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    margin-top:14px;padding:14px;border-radius:13px;text-decoration:none;
+    background:linear-gradient(180deg,#2ee06a,#128c3e);color:#03210e;
+    font-weight:900;font-size:13.5px;letter-spacing:1.6px;
+    box-shadow:0 14px 34px -14px rgba(46,224,106,.9),inset 0 1px 0 rgba(255,255,255,.55);
+    animation:glow 2.4s ease-in-out infinite;text-transform:uppercase
+  }
+  @keyframes glow{0%,100%{box-shadow:0 14px 34px -14px rgba(46,224,106,.85),inset 0 1px 0 rgba(255,255,255,.55)}
+    50%{box-shadow:0 16px 46px -10px rgba(46,224,106,1),inset 0 1px 0 rgba(255,255,255,.55)}}
+  .chan-inline:active{transform:scale(.99)}
+
+  .float{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:20;
+    display:flex;align-items:center;gap:9px;text-decoration:none;
+    padding:14px 22px;border-radius:99px;
+    background:linear-gradient(180deg,#37f57c,#0e8c3c);color:#03210e;
+    font-weight:900;font-size:13px;letter-spacing:1.5px;
+    box-shadow:0 16px 40px -12px rgba(46,224,106,.95),0 0 0 1px rgba(255,255,255,.18) inset;
+    animation:bob 2.6s ease-in-out infinite;text-transform:uppercase;white-space:nowrap
+  }
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+  .float::before{
+    content:"";position:absolute;inset:-6px;border-radius:99px;
+    border:1px solid rgba(46,224,106,.45);animation:ring 2s infinite
+  }
+  @keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.16)}}
+
+  footer{text-align:center;font-size:9.5px;letter-spacing:1.4px;color:#5c4a3f;margin-top:18px;text-transform:uppercase}
+  .toast{
+    position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:40;
+    background:#0d1a12;border:1px solid rgba(49,255,157,.5);color:var(--ok);
+    padding:10px 18px;border-radius:99px;font-size:11px;letter-spacing:1.4px;
+    opacity:0;transition:.28s;pointer-events:none;font-weight:700
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:420px){
+    .stat .n{font-size:15px}
+    .row{grid-template-columns:1fr}
+    .float{padding:13px 18px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<canvas id="embers"></canvas>
+<div class="scan"></div>
+<div class="vignette"></div>
+
+<div class="wrap">
+  <header>
+    <div class="badge"><i class="dot"></i> Server Link: Online &nbsp;·&nbsp; v4.2.1</div>
+    <h1 class="glitch" data-t="ARBAB FREE FIRE">ARBAB FREE FIRE</h1>
+    <h1 class="glitch" data-t="UNBAN TOOL" style="font-size:clamp(19px,5.6vw,33px);letter-spacing:3px">UNBAN TOOL</h1>
+    <p class="sub">UID <b>BAN BYPASS</b> ENGINE &nbsp;/&nbsp; DEVICE ID RESET</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="n" id="s1">0</div><div class="l">Unbans</div></div>
+    <div class="stat"><div class="n" id="s2">0</div><div class="l">Accounts</div></div>
+    <div class="stat"><div class="n" id="s3">0</div><div class="l">Online</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="ptitle"><span>▸ Unban Console</span><span id="clock">--:--:--</span></div>
+
+    <div class="field">
+      <label>Free Fire UID</label>
+      <input id="uid" inputmode="numeric" autocomplete="off" placeholder="Enter 8-12 digit UID  e.g. 123456789" />
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Server Region</label>
+        <select id="region">
+          <option>India (IN)</option>
+          <option>Pakistan (PK)</option>
+          <option>Bangladesh (BD)</option>
+          <option>Indonesia (ID)</option>
+          <option>Brazil (BR)</option>
+          <option>Middle East (ME)</option>
+          <option>Global (GL)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Ban Type</label>
+        <select id="bantype">
+          <option>Auto Detect</option>
+          <option>Account Ban</option>
+          <option>Device Ban / IMEI</option>
+          <option>IP Ban</option>
+          <option>HWID Ban</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Bypass Engine</label>
+      <div class="modes" id="modes">
+        <div class="mode on" data-m="Standard"><div class="m1">STANDARD</div><div class="m2">Account unban · 10s</div></div>
+        <div class="mode" data-m="Deep Clean"><div class="m1">DEEP CLEAN</div><div class="m2">Device + HWID · 18s</div></div>
+        <div class="mode" data-m="Permanent"><div class="m1">PERMANENT</div><div class="m2">Full wipe · strongest</div></div>
+        <div class="mode" data-m="Express"><div class="m1">EXPRESS</div><div class="m2">Fast queue · 5s</div></div>
+      </div>
+    </div>
+
+    <button class="go" id="go">⚡ Start Unban Process</button>
+
+    <div class="progress" id="progress">
+      <div class="barrow"><span id="stage">Initializing…</span><b id="pct">0%</b></div>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="term" id="term"></div>
+    </div>
+
+    <div class="result" id="result">
+      <div class="rhead">
+        <div class="okico">✓</div>
+        <div>
+          <div class="rt">UNBAN SUCCESSFUL</div>
+          <div class="rs" id="rsub">Account restored · You can login now</div>
+        </div>
+      </div>
+      <div class="kv" id="kv"></div>
+      <div class="rfoot">
+        <button class="mini" id="copyBtn">⧉ Copy Result</button>
+        <button class="mini" id="againBtn" style="border-color:rgba(49,255,157,.45);background:rgba(49,255,157,.08);color:var(--ok)">⟳ New Unban</button>
+      </div>
+    </div>
+
+    <a class="chan-inline" href="https://whatsapp.com/channel/0029Vb8VroCEKyZPV343Hp2f" target="_blank" rel="noopener">
+      ✆ Join My Channel
+    </a>
+  </div>
+
+  <footer>Arbab Free Fire Unban Tool · Made by Arbab</footer>
+</div>
+
+<a class="float" href="https://whatsapp.com/channel/0029Vb8VroCEKyZPV343Hp2f" target="_blank" rel="noopener">
+  ✆ Join My Channel
+</a>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- ember particles ---------- */
+  var cv=document.getElementById('embers'), ctx=cv.getContext('2d');
+  var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),parts=[];
+  function newPart(init){
+    return {x:Math.random()*W, y:init?Math.random()*H:H+10,
+      r:Math.random()*1.9+.5, vy:-(Math.random()*.55+.18),
+      vx:(Math.random()-.5)*.28, a:Math.random()*.55+.15,
+      hue: Math.random()<.75 ? (18+Math.random()*22) : (348+Math.random()*12)};
+  }
+  function resize(){
+    W=cv.clientWidth=window.innerWidth;
+    H=cv.clientHeight=window.innerHeight;
+    cv.width=W*dpr; cv.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.min(90,Math.round(W*H/16000));
+    parts=[]; for(var i=0;i<n;i++) parts.push(newPart(true));
+  }
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      p.x+=p.vx; p.y+=p.vy; p.a-=0.0011;
+      if(p.y<-12||p.a<=0){parts[i]=newPart(false);continue;}
+      var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);
+      g.addColorStop(0,'hsla('+p.hue+',100%,62%,'+p.a+')');
+      g.addColorStop(1,'hsla('+p.hue+',100%,50%,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*5,0,6.2832); ctx.fill();
+      ctx.fillStyle='hsla('+p.hue+',100%,80%,'+(p.a*.9)+')';
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize',resize);
+  resize(); loop();
+
+  /* ---------- clock ---------- */
+  var clockEl=document.getElementById('clock');
+  function pad2(v){return v<10?'0'+v:''+v;}
+  function tick(){
+    var d=new Date();
+    clockEl.textContent=pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds());
+  }
+  tick(); setInterval(tick,1000);
+
+  /* ---------- counters ---------- */
+  function count(id,target,dur){
+    var el=document.getElementById(id), t0=performance.now();
+    (function step(t){
+      var k=Math.min(1,(t-t0)/dur);
+      el.textContent=Math.floor(target*(1-Math.pow(1-k,3))).toLocaleString('en-US');
+      if(k<1) requestAnimationFrame(step);
+    })(t0);
+  }
+  count('s1',1284707,1500);
+  count('s2',486219,1800);
+  count('s3',7412,1200);
+
+  /* ---------- elements ---------- */
+  var term=document.getElementById('term'),
+      fill=document.getElementById('fill'),
+      pctEl=document.getElementById('pct'),
+      stageEl=document.getElementById('stage'),
+      prog=document.getElementById('progress'),
+      resultEl=document.getElementById('result'),
+      kvEl=document.getElementById('kv'),
+      rsub=document.getElementById('rsub'),
+      goBtn=document.getElementById('go'),
+      uidEl=document.getElementById('uid'),
+      regionEl=document.getElementById('region'),
+      banEl=document.getElementById('bantype'),
+      toast=document.getElementById('toast');
+
+  var mode='Standard', busy=false, copyText='';
+
+  document.getElementById('modes').addEventListener('click',function(e){
+    var c=e.target.closest('.mode'); if(!c) return;
+    var kids=this.children;
+    for(var i=0;i<kids.length;i++) kids[i].classList.remove('on');
+    c.classList.add('on'); mode=c.getAttribute('data-m');
+  });
+
+  function showToast(msg){
+    toast.textContent=msg; toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t=setTimeout(function(){toast.classList.remove('show');},1700);
+  }
+  function clockStr(){
+    var d=new Date();
+    return pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds());
+  }
+  function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+  function hex(n){
+    var c='0123456789ABCDEF', s='';
+    for(var i=0;i<n;i++) s+=c[rnd(0,15)];
+    return s;
+  }
+  function pick(a){return a[rnd(0,a.length-1)];}
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+  function log(html,cls,delay){
+    return new Promise(function(res){
+      setTimeout(function(){
+        var d=document.createElement('div');
+        d.className='ln';
+        d.innerHTML='<span class="t">['+clockStr()+']</span> <span class="'+(cls||'')+'">'+html+'</span>';
+        term.appendChild(d);
+        term.scrollTop=term.scrollHeight;
+        res();
+      },delay||0);
+    });
+  }
+  function setProgress(p,stage){
+    fill.style.width=p+'%';
+    pctEl.textContent=Math.round(p)+'%';
+    if(stage) stageEl.textContent=stage;
+  }
+
+  uidEl.addEventListener('input',function(){
+    this.value=this.value.replace(/\D/g,'').slice(0,12);
+  });
+
+  /* ---------- main ---------- */
+  goBtn.addEventListener('click', async function(){
+    if(busy) return;
+    var uid=uidEl.value.trim();
+    if(uid.length<8){
+      showToast('Enter a valid 8
